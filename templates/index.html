@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>PBFT Supply Chain Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <h1>PBFT Supply Chain</h1>
+
+  <section id="network">
+    <h2>Consortium Network</h2>
+    <div class="network-wrap">
+      <svg id="network-svg" width="600" height="360"></svg>
+      <div class="legend">
+        <span class="legend-item"><span class="dot honest"></span> Honest</span>
+        <span class="legend-item"><span class="dot malicious"></span> Malicious</span>
+        <span class="legend-item"><span class="dot leader"></span> Leader</span>
+      </div>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h3>Byzantine Fault Tolerance</h3>
+        <ul>
+          <li>Total Nodes: <strong id="bft-total">-</strong></li>
+          <li>Max Tolerable Faults: <strong id="bft-f">-</strong></li>
+          <li>Current Malicious: <strong id="bft-malicious">-</strong></li>
+        </ul>
+        <div id="bft-warning" class="warning" style="display:none">Too many malicious nodes! Consensus at risk.</div>
+      </div>
+      <div class="panel">
+        <h3>PBFT Consensus</h3>
+        <ol id="pbft-steps" class="phases">
+          <li class="phase" data-step="pre">Pre-prepare</li>
+          <li class="phase" data-step="prepare">Prepare</li>
+          <li class="phase" data-step="commit">Commit</li>
+          <li class="phase" data-step="complete">Complete</li>
+        </ol>
+        <div class="actions">
+          <button id="propose">New Transaction</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Simulation</h2>
+    <form id="sim-form">
+      <label>Role <select id="sim-role"><option>Manufacturer</option><option>Supplier</option><option>Distributor</option><option>Retailer</option><option>Auditor</option></select></label>
+      <label>Behavior <select id="sim-behavior"><option value="drop_messages">drop_messages</option><option value="fake_prepare">fake_prepare</option><option value="fake_commit">fake_commit</option></select></label>
+      <button type="button" id="enable-behavior">Enable</button>
+      <button type="button" id="disable-behavior">Disable</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Node Status</h2>
+    <table id="nodes-table" class="table">
+      <thead><tr><th>ID</th><th>Role</th><th>drop_messages</th><th>fake_prepare</th><th>fake_commit</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Transaction Ledger</h2>
+    <form id="tx-form">
+      <input id="product_id" placeholder="Product ID"/>
+      <input id="from" placeholder="From"/>
+      <input id="to" placeholder="To"/>
+      <input id="quantity" placeholder="Quantity"/>
+      <input id="timestamp" placeholder="Timestamp"/>
+      <button type="submit">Add</button>
+    </form>
+    <pre id="ledger" class="code"></pre>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

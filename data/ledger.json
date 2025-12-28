@@ -1,0 +1,14 @@
+{
+  "blocks": [],
+  "pending": [
+    {
+      "product_id": "13",
+      "sender": "Distributor",
+      "recipient": "Auditor",
+      "quantity": 12,
+      "timestamp": "2020-12-07",
+      "signature": "cf0367f57ea93b02ad2fb9a7c53d899681ebab20824a766cf1278dbd326c0e4da2573afa8bf934cbd22c15068c300f758909811ae13ab54ccd27837d4276cfb4"
+    }
+  ],
+  "ownership": {}
+}
